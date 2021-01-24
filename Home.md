@@ -5,18 +5,39 @@ Successor to [jeff-vm-lang-2](https://github.com/jeffreymanzione/jeff-vm-lang-2)
 
 Influenced by: _Java_, _JavaScript_, _Python_, _Ruby_
 
-# Example source
-    ; hello.jl
-    ;
-    ; Created on: 2018/03/21
-    ; Author: Jeff (jeffreymanzione@gmail.com)
+## Example source that prompts the user for input
+    module hello
     
     import io
     
-    io.println('Hello, world!')
-# Example instructions
-    lmdl  io
-    push  io
-    res   'Hello, world!'
-    call  println
-    exit  0
+    io.print('Enter your name: ')
+    io.println(cat('Hi, ', io.IN.getline().rtrim(1), '! Say hello to the world!'))
+
+
+## Assembly output for the code above
+    module hello
+      lmdl  io      ; line=2, col=7
+      res   io      ; line=4, col=0
+      push          ; line=4, col=2
+      res   'Enter your name: '
+      call  print   ; line=4, col=3
+      res   io      ; line=5, col=0
+      push          ; line=5, col=2
+      res   cat     ; line=5, col=11
+      push          ; line=5, col=14
+      res   '! Say hello to the world!'; line=5, col=18
+      push          ; line=5, col=16
+      res   io      ; line=5, col=18
+      gtsh  IN      ; line=5, col=21
+      clln  getline ; line=5, col=24
+      push          ; line=5, col=33
+      res   1       ; line=5, col=40
+      call  rtrim   ; line=5, col=34
+      push          ; line=5, col=16
+      res   'Hi, '  ; line=5, col=10
+      push          ; line=5, col=16
+      tupl  3       ; line=5, col=16
+      call          ; line=5, col=14
+      call  println ; line=5, col=3
+      exit  0       ; line=0, col=0
+

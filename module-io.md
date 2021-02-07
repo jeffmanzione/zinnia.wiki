@@ -51,5 +51,3 @@ File  I/O is provided as class wrappers of C FILE I/O functions.
 ### Output
 
     Hello
-
-The source for these classes can be found in [io.jl](https://github.com/jeffreymanzione/jeff-vm-lang-2/blob/master/JL/io.jl).

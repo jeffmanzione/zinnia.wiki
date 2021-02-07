@@ -1,6 +1,9 @@
+# `module builtin`
+
 Contains rudimentary classes and functions that all program will need. This module does not need to be imported.
 
 ## Functions
+
 `cat(args)`
 
 `hash(x)`

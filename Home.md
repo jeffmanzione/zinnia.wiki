@@ -1,4 +1,5 @@
 # Description
+
 A toy Virtual Machine with a high-order language compiler.
 
 Successor to [jeff-vm-lang-2](https://github.com/jeffreymanzione/jeff-vm-lang-2).
@@ -8,6 +9,7 @@ Influenced by: _Java_, _JavaScript_, _Python_, _Ruby_
 For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/jeff-vm/blob/master/README.md).
 
 ## Example source that prompts the user for input
+
     module hello
     
     import io
@@ -15,8 +17,8 @@ For how to build this project and use the compiler and runner, see [README.md](h
     io.print('Enter your name: ')
     io.println(cat('Hi, ', io.IN.getline().rtrim(), '! Say hello to the world!'))
 
-
 ## Assembly output for the code above
+
     module hello
       lmdl  io      ; line=2, col=7
       res   io      ; line=4, col=0
@@ -41,4 +43,3 @@ For how to build this project and use the compiler and runner, see [README.md](h
       call          ; line=5, col=14
       call  println ; line=5, col=3
       exit  0       ; line=0, col=0
-

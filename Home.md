@@ -5,6 +5,8 @@ Successor to [jeff-vm-lang-2](https://github.com/jeffreymanzione/jeff-vm-lang-2)
 
 Influenced by: _Java_, _JavaScript_, _Python_, _Ruby_
 
+For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/jeff-vm/blob/master/README.md).
+
 ## Example source that prompts the user for input
     module hello
     

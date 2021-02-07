@@ -2,7 +2,7 @@
 
 File  I/O is provided as class wrappers of C FILE I/O functions.
 
-## Print Functions
+## Functions
 
 * `io.fprint(file, args...)`: Prints the `args` to `file`. Calls `to_s()` on the arguments.
 
@@ -12,9 +12,9 @@ File  I/O is provided as class wrappers of C FILE I/O functions.
 
 * `io.println(args...)`: Prints the `args` to `stdout`. Calls `to_s()` on the arguments. Appends '\n'.
 
-## FileReader
+## Classes
 
-`FileReader` exposes read-only methods:
+### `class FileReader`
 
 * `gets(n)`: returns n characters from the file.
 
@@ -22,23 +22,23 @@ File  I/O is provided as class wrappers of C FILE I/O functions.
 
 * `getlines()`: returns the entire contents of the file.
 
-## FileWriter
+* `rewind()`: Rewinds to the beginning of the file.
 
-`FileWriter` exposes write-only methods:
+* `close()`: Closes the file. (Also called on deconstruction.)
+
+### `class FileWriter`
 
 * `write(s)`: writes s to the file.
 
 * `writeln(s)`: writes s and a newline to the file.
-
-## Shared methods
-
-Shared methods between FileReader and FileWriter
 
 * `rewind()`: Rewinds to the beginning of the file.
 
 * `close()`: Closes the file. (Also called on deconstruction.)
 
 ## Example
+
+### Input
 
     import io
     
@@ -48,7 +48,7 @@ Shared methods between FileReader and FileWriter
     fr = io.FileReader('test.out', False)
     io.println(fr.getlines())
 
-## Output
+### Output
 
     Hello
 

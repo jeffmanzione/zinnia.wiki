@@ -11,7 +11,7 @@ Influenced by: _Java_, _JavaScript_, _Python_, _Ruby_
     import io
     
     io.print('Enter your name: ')
-    io.println(cat('Hi, ', io.IN.getline().rtrim(1), '! Say hello to the world!'))
+    io.println(cat('Hi, ', io.IN.getline().rtrim(), '! Say hello to the world!'))
 
 
 ## Assembly output for the code above

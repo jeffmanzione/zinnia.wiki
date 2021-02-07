@@ -31,8 +31,7 @@ Influenced by: _Java_, _JavaScript_, _Python_, _Ruby_
       gtsh  IN      ; line=5, col=21
       clln  getline ; line=5, col=24
       push          ; line=5, col=33
-      res   1       ; line=5, col=40
-      call  rtrim   ; line=5, col=34
+      clln  rtrim   ; line=5, col=34
       push          ; line=5, col=16
       res   'Hi, '  ; line=5, col=10
       push          ; line=5, col=16

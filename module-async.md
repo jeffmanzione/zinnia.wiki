@@ -17,7 +17,7 @@ Holds the future result of an asynchronous piece of work.
 #### Example
 
     say_hi = () async -> io.println('Hello, world!')
-    await say_hi
+    await say_hi()
 
 ### `class Completer`
 

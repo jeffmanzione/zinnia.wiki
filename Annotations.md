@@ -22,7 +22,7 @@ Our dog example becomes:
 
     import build
 
-    @build.Builder
+    @build.WithBuilder
     class Dog {
       field age, weight, height, breed, sex
     }

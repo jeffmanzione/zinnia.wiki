@@ -34,4 +34,4 @@ A future which can be programmatically completed with a value.
     do_something = (c) async -> c.complete('Hello')
     completer = async.Completer()
     do_something(completer)
-    io.pri`ntln(await completer.as_future())
+    io.println(await completer.as_future())

@@ -10,8 +10,8 @@ For how to build this project and use the compiler and runner, see [README.md](h
 
 ## Example source that prompts the user for input
 
-    module hello
-    
+hello.jv:
+
     import io
     
     io.print('Enter your name: ')
@@ -19,27 +19,25 @@ For how to build this project and use the compiler and runner, see [README.md](h
 
 ## Assembly output for the code above
 
+hello.ja:
+
     module hello
-      lmdl  io      ; line=2, col=7
-      res   io      ; line=4, col=0
-      push          ; line=4, col=2
-      res   'Enter your name: '
-      call  print   ; line=4, col=3
-      res   io      ; line=5, col=0
-      push          ; line=5, col=2
-      res   cat     ; line=5, col=11
-      push          ; line=5, col=14
-      res   '! Say hello to the world!'; line=5, col=18
-      push          ; line=5, col=16
-      res   io      ; line=5, col=18
-      gtsh  IN      ; line=5, col=21
-      clln  getline ; line=5, col=24
-      push          ; line=5, col=33
-      clln  rtrim   ; line=5, col=34
-      push          ; line=5, col=16
-      res   'Hi, '  ; line=5, col=10
-      push          ; line=5, col=16
-      tupl  3       ; line=5, col=16
-      call          ; line=5, col=14
-      call  println ; line=5, col=3
-      exit  0       ; line=0, col=0
+    source 'hello.jv'
+        lmdl  io       #0 7
+        push  io       #2 0
+        res   'Enter your name: ' #2 27
+        call  print    #2 3
+        push  io       #3 0
+        push  cat      #3 11
+        push  '! Say hello to the world!' #3 74
+        res   io       #3 23
+        gtsh  IN       #3 26
+        clln  getline  #3 29
+        push           #3 38
+        clln  rtrim    #3 39
+        push           #3 21
+        push  'Hi, '   #3 20
+        tupl  3        #3 21
+        call           #3 14
+        call  println  #3 3
+        exit  0

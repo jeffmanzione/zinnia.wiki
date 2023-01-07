@@ -2,7 +2,7 @@
 
 ## Process Model
 
-The VM uses the process model where processes represent independent threads that communicate to each other through messaging. There are 2 ways to do multi-threading: via default processes or remotes. Both are created through the [async library](/jeff-vm.wiki/module-async.md).
+The VM uses the process model where processes represent independent threads that communicate to each other through messaging. There are 2 ways to do multi-threading: via default processes or remotes. Both are created through the [async library](/jasper.wiki/module-async.md).
 
 ### Processes
 
@@ -10,7 +10,7 @@ Processes each have their own object heap and task management. Communication bet
 
 Example:
 
-```jv
+```jp
 import async
 import io
 
@@ -34,7 +34,7 @@ Processes can also be created in remote mode. This allows for classes to proxy m
 
 Example:
 
-```jv
+```jp
 import io
 import async
 

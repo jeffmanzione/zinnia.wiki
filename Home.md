@@ -1,16 +1,14 @@
 # Description
 
-A toy Virtual Machine with a high-order language compiler.
-
-Successor to [jeff-vm-lang-2](https://github.com/jeffreymanzione/jeff-vm-lang-2).
+A process virtual machine with a high-order language compiler.
 
 Influenced by: _Java_, _JavaScript_, _Python_, _Dart_
 
-For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/jeff-vm/blob/master/README.md).
+For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/jasper/blob/master/README.md).
 
 ## Example source that prompts the user for input
 
-hello.jv:
+hello.jp:
 
     import io
     
@@ -22,7 +20,7 @@ hello.jv:
 hello.ja:
 
     module hello
-    source 'hello.jv'
+    source 'hello.jp'
         lmdl  io       #0 7
         push  io       #2 0
         res   'Enter your name: ' #2 27

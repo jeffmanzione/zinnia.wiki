@@ -10,7 +10,7 @@ Processes each have their own object heap and task management. Communication bet
 
 Example:
 
-```jp
+```jasper
 import async
 import io
 
@@ -34,7 +34,7 @@ Processes can also be created in remote mode. This allows for classes to proxy m
 
 Example:
 
-```jp
+```jasper
 import io
 import async
 

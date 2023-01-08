@@ -40,14 +40,18 @@ File  I/O is provided as class wrappers of C FILE I/O functions.
 
 ### Input
 
-    import io
-    
-    fw = io.FileWriter('test.out', False, False)
-    fw.write('Hello')
-    fw.close()
-    fr = io.FileReader('test.out', False)
-    io.println(fr.getlines())
+```jasper
+import io
+
+fw = io.FileWriter('test.out', False, False)
+fw.write('Hello')
+fw.close()
+fr = io.FileReader('test.out', False)
+io.println(fr.getlines())
+```
 
 ### Output
 
-    Hello
+```shell
+Hello
+```

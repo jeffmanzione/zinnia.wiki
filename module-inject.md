@@ -7,7 +7,7 @@ This module adds support for [dependency injection](https://en.wikipedia.org/wik
 ```jasper
 class MyClass1 {}
 
-@inject.Inject(params: [MyClass1])
+@inject.Inject(keys: [MyClass1])
 class MyClass2 {
   new(field myobj1) {}
 }

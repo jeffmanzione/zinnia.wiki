@@ -13,7 +13,7 @@ Represents a run-time error: an unexpected program state that can be caught prog
 Example 1: Raising an error.
 
     if ~x {
-      raise Error('Very important x is unexpectedly None.')
+      raise error.Error('Very important x is unexpectedly None.')
     }
 
 Example 2: Catching and handling an error.

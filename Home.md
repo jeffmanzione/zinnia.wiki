@@ -17,7 +17,7 @@ hello.zn:
 
 ## Assembly output for the code above
 
-hello.ja:
+hello.zna:
 
     module hello
     source 'hello.zn'

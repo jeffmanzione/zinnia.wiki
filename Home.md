@@ -4,11 +4,11 @@ A process virtual machine with a high-order language compiler.
 
 Influenced by: _Java_, _JavaScript_, _Python_, _Dart_
 
-For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/jasper/blob/master/README.md).
+For how to build this project and use the compiler and runner, see [README.md](https://github.com/jeffreymanzione/zinnia/blob/master/README.md).
 
 ## Example source that prompts the user for input
 
-hello.jp:
+hello.zn:
 
     import io
     
@@ -20,7 +20,7 @@ hello.jp:
 hello.ja:
 
     module hello
-    source 'hello.jp'
+    source 'hello.zn'
         lmdl  io       #0 7
         push  io       #2 0
         res   'Enter your name: ' #2 27

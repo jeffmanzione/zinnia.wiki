@@ -170,12 +170,11 @@ isolate sees the same module objects.
 * Because module members are shared, treat them as read-only after
   initialization. Keep mutable state inside actors or local objects.
 
-## Migrating from the old API
+## Upgrading from the old API
 
-The process/remote API was renamed. The old names still work but are
-deprecated:
+The process/remote API has been removed. Replace the old names:
 
-| Old | New |
+| Removed | Use instead |
 | --- | --- |
 | `async.create_process(fn:, args:, is_remote:)` | `async.spawn_isolate(fn:, args:, keep_alive:)` |
 | `async.create_remote(cls, args)` | `async.spawn_actor(cls, args)` |

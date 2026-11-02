@@ -20,8 +20,8 @@ This produces four tools under `bazel-bin/zinnia/`:
 | --- | --- | --- |
 | `zinnia` | `//zinnia` | Runs a program from source, assembly, bytecode or a bundle. |
 | `zinniac` | `//zinnia:zinniac` | Compiles `.zn` source to `.zna` and/or `.znb`. |
-| `zinnia-package` | `//zinnia:zinnia-package` | Packages compiled modules into C source for a native executable. Bazel's `zinnia_binary` uses it. Formerly `zinniap`. |
-| `zinnia-bundle` | `//zinnia:zinnia-bundle` | Bundles modules into a `.znbundle` archive. Bazel's `zinnia_bundle` uses it. Formerly `zinnias`. |
+| `zinnia-package` | `//zinnia:zinnia-package` | Packages compiled modules into C source for a native executable. Bazel's `zinnia_binary` uses it. |
+| `zinnia-bundle` | `//zinnia:zinnia-bundle` | Bundles modules into a `.znbundle` archive. Bazel's `zinnia_bundle` uses it. |
 
 A development Docker image is also available:
 

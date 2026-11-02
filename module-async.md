@@ -113,16 +113,6 @@ Arguments and results are deep-copied. An error raised by the method is
 re-raised where the call's future is awaited. Calling a method the class
 doesn't define raises at the call site.
 
-## Deprecated names
-
-| Deprecated | Use instead |
-| --- | --- |
-| `create_process({fn, args=None, is_remote=False})` | `spawn_isolate(fn:, args:, keep_alive:)` |
-| `create_remote(cls, args=None)` | `spawn_actor(cls, args)` |
-| `@async.RemoteClass` | `@async.Actor` |
-| `Remote<Name>` (generated class) | `<Name>Proxy` |
-| `proxy.remote()` | `proxy.target()` |
-
 ## Examples
 
 [examples/async](https://github.com/jeffmanzione/zinnia/tree/master/examples/async):

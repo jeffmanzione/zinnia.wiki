@@ -89,8 +89,7 @@ zinnia_binary(
 ## `zinnia_bundle`
 
 Bundles `zinnia_library` and `zinnia_cc_library` targets into a single
-`.znbundle` archive, which can then be a dependency of a binary. `zinnia_seed`
-is a deprecated alias.
+`.znbundle` archive, which can then be a dependency of a binary.
 
 ```python
 zinnia_bundle(

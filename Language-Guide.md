@@ -204,8 +204,6 @@ connect(host: 'localhost')
 connect(port: 8080, host: 'example.com')
 ```
 
-`def` is an older synonym for `function`.
-
 The value of the last expression in a function body is returned if there is no
 explicit `return`.
 

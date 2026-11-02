@@ -1,35 +1,41 @@
 # `module math`
 
-## Members
+Math functions and constants. The functions accept `Int`s or `Float`s.
 
-* `math.EPSILON`: A very small double number. Hardcoded as 0.000001.
+```zinnia
+import math
+```
 
-* `math.PI`: The ratio of the circumference of a circle to its diameter. Hardcoded as 3.141592653589793.
+## Constants
 
-* `math.E`: Euler's number. Equivalent to `exp(1)`.
+| Constant | Value |
+| --- | --- |
+| `math.PI` | 3.141592653589793 |
+| `math.E` | Euler's number, `exp(1)` |
+| `math.EPSILON` | 0.000001, for approximate comparisons |
 
 ## Functions
 
-* `min(sequence)`: Returns the smallest element in [sequence].
+| Function | Description |
+| --- | --- |
+| `abs(x)` | Absolute value. Returns an `Int` for an `Int`. |
+| `ceil(x)`, `floor(x)` | Round up or down, as a `Float`. |
+| `pow(x, y)` | `x` to the power `y`, as a `Float`. |
+| `sqrt(x)` | Square root. |
+| `exp(x)` | `e` to the power `x`. |
+| `log(x, base=math.E)` | Logarithm. |
+| `ln(x)`, `log10(x)` | Natural and base-10 logarithms. |
+| `mod(n, d)` | Remainder. An `Int` for `Int` inputs; uses `fmod` otherwise. Raises on an `Int` `d` of `0`. |
+| `div(n, d)` | `(n / d, mod(n, d))`. |
+| `safe_divide(n, d)` | `n / d`, or `None` if `d` is `0`. |
+| `min(seq)`, `max(seq)` | Smallest or largest element of an array. |
+| `sin`, `cos`, `tan`, `asin`, `acos`, `atan` | Trigonometry, in radians. |
 
-* `max(sequence)`: Returns the largest element in [sequence].
+```zinnia
+io.println(math.sqrt(16), math.pow(2, 10), math.mod(7, 3))   ; (4, 1024, 1)
+io.println(math.log(8, 2), math.max([3, 9, 4]))              ; (3, 9)
+```
 
-* `pow(num, power)`: Returns [num]^[pow].
+Floats print in their shortest form, so `4.0` prints as `4`.
 
-* `abs(x)`: Returns the absolute value of [x]; if [x] < 0, -[x], otherwise [x].
-
-* `ceil(x)`: Returns [x] rounded up to the nearest integer value.
-
-* `floor(x)`: Returns [x] rounded down to the nearest integer value.
-
-* `log(x, base=math.E)`: Returns the logarithm with base [base] of [x]. [base] is defaulted to math.E.
-
-* `ln(x)`: Returns log base e of [x].
-
-* `log10(x)`: Returns log base 10 of [x].
-
-* `sqrt(x)`: Returns the square root of [x]. Equivalent to pow(x, 0.5).
-
-* `mod(x, y)`: Returns the remainder of the division of [x] by [y].
-
-* `div(x, y)`: Returns the result of dividing [x] by [y] and the remainder of [x] divided by [y] in a tuple.
+The `%` operator also works on `Float`s. Dividing an `Int` by zero with `/` or `%` raises an `Error`.

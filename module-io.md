@@ -1,57 +1,70 @@
 # `module io`
 
-File  I/O is provided as class wrappers of C FILE I/O functions.
+Console and file I/O. File operations run on the blocking pool, so they don't
+stall the other tasks on an isolate.
 
-## Functions
+```zinnia
+import io
+```
 
-* `io.fprint(file, args...)`: Prints the `args` to `file`. Calls `to_s()` on the arguments.
+## Console
 
-* `io.fprintln(file, args...)`: Prints the `args` to `file`. Calls `to_s()` on the arguments. Appends '\n'.
+| Member | Description |
+| --- | --- |
+| `io.IN` | Standard input, as a `FileReader`. |
+| `io.OUT` | Standard output, as a `FileWriter`. |
+| `io.ERROR` | Standard error, as a `FileWriter`. |
+| `print(x)`, `println(x)` | Writes `str(x)` to stdout. `println` adds a newline. |
+| `error(x)`, `errorln(x)` | Writes to stderr. |
+| `fprint(f, x)`, `fprintln(f, x)` | Writes to the `FileWriter` `f`. |
 
-* `io.print(args...)`: Prints the `args` to `stdout`. Calls `to_s()` on the arguments.
+Passing several arguments prints them as a tuple:
+`io.println(a, b)` prints `(a, b)`. Use `cat()` or `strfmt()` to join them
+instead.
 
-* `io.println(args...)`: Prints the `args` to `stdout`. Calls `to_s()` on the arguments. Appends '\n'.
+```zinnia
+io.print('Enter your name: ')
+name = io.IN.getline().trim()
+io.println(cat('Hi, ', name, '!'))
+```
 
-## Classes
+## `class FileReader`
 
-### `class FileReader`
+`FileReader(path, binary=False)` opens a file for reading.
 
-* `gets(n)`: returns n characters from the file.
+| Method | Description |
+| --- | --- |
+| `getline()` | The next line, including its `\n`, or `None` at the end of the file. |
+| `getlines()` | The remaining lines as an array, without line terminators. |
+| `getall()` | The rest of the file as one string. |
+| `gets(n)` | The next `n` characters. |
+| `close()` | Closes the file. |
 
-* `getline()`: returns a whole line from the file.
+## `class FileWriter`
 
-* `getlines()`: returns the entire contents of the file.
+`FileWriter(path, append=False, binary=False)` opens a file for writing. By
+default the file is truncated. With `append: True`, writes go to the end.
 
-* `rewind()`: Rewinds to the beginning of the file.
-
-* `close()`: Closes the file. (Also called on deconstruction.)
-
-### `class FileWriter`
-
-* `write(s)`: writes s to the file.
-
-* `writeln(s)`: writes s and a newline to the file.
-
-* `rewind()`: Rewinds to the beginning of the file.
-
-* `close()`: Closes the file. (Also called on deconstruction.)
+| Method | Description |
+| --- | --- |
+| `write(s)` | Writes `s`. |
+| `writeln(s)` | Writes `s` and a newline. |
+| `close()` | Closes the file. |
 
 ## Example
 
-### Input
-
-```jasper
+```zinnia
 import io
 
-fw = io.FileWriter('test.out', False, False)
-fw.write('Hello')
+fw = io.FileWriter('test.out')
+fw.writeln('one')
 fw.close()
-fr = io.FileReader('test.out', False)
-io.println(fr.getlines())
-```
 
-### Output
+fw = io.FileWriter('test.out', True)   ; append
+fw.writeln('two')
+fw.close()
 
-```shell
-Hello
+fr = io.FileReader('test.out')
+io.println(fr.getlines())   ; ['one', 'two']
+fr.close()
 ```

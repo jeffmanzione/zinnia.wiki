@@ -1,45 +1,110 @@
 # Annotations
 
-## What are annotations?
+Classes, methods and functions can be decorated with annotations, written
+`@Name` or `@Name(args)`. As in Java the syntax is declarative, but in Zinnia
+an annotation is ordinary code that runs when the annotated item is defined.
+That makes annotations a tool for code generation.
 
-Much like in Java, this language supports decorating code with _annotations_ prefixed with the `@` symbol.
+## Using annotations
 
-Annotations can be a powerful tool for automatic code generation. For example, imagine you have a `class Dog`:
+```zinnia
+import build
 
-    class Dog {
-      field age, weight, height, breed, sex
-    }
-    dog = Dog()
-    dog.age = 5
-    dog.weight = 15
-    dog.height = 20
-    dog.breed = 'Poodle'
-    dog.sex = 'Female'
+@build.WithBuilder
+class Dog {
+  field age, weight, breed
+}
 
-To construct a new `Dog`, you would have to either create a constructor or create setters. This would leave the dog in a semi-constructed state, which might not be benefitial. To assist with this, an annotation `Builder`, from the [build](https://github.com/jeffreymanzione/jasper/blob/master/lib/build.jp) module, creates a builder version of the classes it annotates. The builder class automatically creates setters for all of the class's fields and has a `build()` method which converts it into an instance of the class.
+dog = DogBuilder().set_age(5).set_weight(15).set_breed('Poodle').build()
+```
 
-Our dog example becomes:
+Annotations can take positional or named arguments, and several can be
+stacked:
 
-    import build
+```zinnia
+@net.HttpRequestController(IndexMatcher)
+@inject.Inject(keys: [IndexHtml, net.HttpResponse])
+class IndexController {
+  new(field index_html, field http_response) {}
 
-    @build.WithBuilder
-    class Dog {
-      field age, weight, height, breed, sex
-    }
+  @net.Get
+  method get() {
+    http_response.add_content(index_html)
+  }
+}
+```
 
-    dog = DogBuilder().set_age(5)
-        .set_weight(15)
-        .set_height(20)
-        .set_breed('Poodle')
-        .set_sex('Female')
-        .build()
+## Annotations in the standard library
 
-## Creating Annotations
+| Annotation | Module | Purpose |
+| --- | --- | --- |
+| `@async.Actor` | [[async\|module-async]] | Makes a class usable with `spawn_actor()`. Generates `<Name>Proxy`. |
+| `@build.WithBuilder` | [[build\|module-build]] | Generates `<Name>Builder`. |
+| `@inject.Inject`, `@inject.Provides`, `@inject.Singleton` | [[inject\|module-inject]] | Dependency injection. |
+| `@net.HttpRequestController`, `@net.RequestController`, `@net.Get` and the other verbs, `@net.Rpc` | [[net\|module-net]] | HTTP routing. |
+| `@test.TestClass`, `@test.Test`, `@test.SetUp`, `@test.TearDown` | [[test\|module-test]] | Unit tests. |
 
-Any class can be treated as an annotation as long as it has an `annotate()` method. Something like this:
+## Writing an annotation
 
-    class MyAnnotation {
-      method annotate(cls) {
-        ; Now do something clever.
-      }
-    }
+An annotation is any class with an `annotate()` method. When the annotated
+class, method or function is defined, Zinnia:
+
+1. Constructs the annotation with the given arguments, as in
+   `MyAnnotation(args)`.
+2. Records the instance on the target, where `cls.all_annotations()` or
+   `fn.annotations` can find it.
+3. Calls `annotation.annotate(target)`.
+
+A marker annotation needs no logic:
+
+```zinnia
+class Experimental {
+  method annotate(_) {}
+}
+
+@Experimental
+class NewThing {}
+
+io.println(NewThing.all_annotations().has(a -> a is Experimental))   ; True
+```
+
+An annotation that generates code can use [[classes|module-classes]]. For
+example, a simplified `@WithBuilder`:
+
+```zinnia
+import classes
+
+class WithBuilder {
+  method annotate(cls) {
+    builder = classes.factory.create_class(cat(cls.name(), 'Builder'), cls.module())
+    build_method = builder.add_method('build')
+        .with_statement(cat('o = ', cls.name(), '()'))
+    cls.fields().each((f) {
+      builder.add_method(cat('set_', f))
+          .with_parameter(f)
+          .with_statement(cat('self._', f, ' = ', f))
+          .with_statement('return self')
+      build_method.with_statement(cat('o.', f, ' = self._', f))
+    })
+    build_method.with_statement('return o')
+    builder.build()   ; defines DogBuilder (etc.) in the annotated class's module
+  }
+}
+```
+
+An annotation with parameters declares them in its constructor:
+
+```zinnia
+class Route {
+  new(field path) {}
+  method annotate(fn) {}
+}
+
+class Controller {
+  @Route('/users')
+  method users() {}
+}
+```
+
+Read annotations back with `fn.annotations` and `cls.all_annotations()`, as
+the `test` and `net` modules do.
